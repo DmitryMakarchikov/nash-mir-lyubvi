@@ -14,18 +14,20 @@
     <title>QR — наш сайт</title>
   </head>
   <body>
+    <canvas id="hearts-canvas" aria-hidden="true"></canvas>
     <div class="qr-page">
-      <button type="button" id="qr-save" class="qr-save" title="Нажмите, чтобы скопировать QR">
+      <button type="button" id="qr-save" class="qr-save" title="Нажми на QR">
         <img id="qrcode" alt="QR-код сайта" />
       </button>
-      <button type="button" class="qr-link" id="site-url" title="Нажмите, чтобы скопировать ссылку"></button>
-      <p class="qr-hint">Нажми, чтобы скопировать QR или ссылку</p>
+      <button type="button" class="qr-link" id="site-url" title="Нажми на ссылку"></button>
+      <p class="qr-hint">Нажми на ссылку или QR</p>
       <p class="qr-copied" id="qr-copied" hidden>Скопировано</p>
       <a class="btn" href="index.html">Обратно</a>
     </div>
 
     <script src="assets/js/config.js"></script>
     <script src="assets/js/qrcode.min.js"></script>
+    <script src="assets/js/hearts.js"></script>
     <script src="assets/js/qr.js"></script>
   </body>
 </html>
