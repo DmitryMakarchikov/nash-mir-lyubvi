@@ -584,17 +584,6 @@ main {
   background: linear-gradient(135deg, transparent 50%, #f8d4e0 50%);
 }
 
-.site-footer {
-  text-align: center;
-  padding: 2rem 1rem 3rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.site-footer a {
-  font-weight: 700;
-}
-
 /* Lightbox */
 .lightbox {
   position: fixed;
