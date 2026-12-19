@@ -56,9 +56,9 @@ https://dmitrymakarchikov.github.io/nash-mir-lyubvi/
 
 2. Залейте файлы проекта в ветку `main`.
 
-3. **Settings → Pages → Build and deployment → Source: GitHub Actions** (не «Deploy from branch»).
+3. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, ветка `main`, папка `/ (root)`.
 
-4. После push сработает workflow `.github/workflows/pages.yml`. Через 1–3 минуты сайт откроется по адресу выше.
+4. Через 1–3 минуты сайт откроется по адресу выше. Каждый новый push в `main` обновляет сайт, а ссылка не меняется.
 
 5. В описании репозитория на GitHub (About) можно вставить:
 
@@ -88,7 +88,7 @@ nash-mir-lyubvi/
 │   ├── js/qr.js
 │   ├── photos/
 │   └── videos/
-└── .github/workflows/pages.yml
+└── GitHub Pages публикует ветку main как есть
 ```
 
 ## Приватность

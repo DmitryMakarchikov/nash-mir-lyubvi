@@ -23,7 +23,7 @@
 
     <div id="intro-gate" class="intro-gate">
       <div class="intro-card">
-        <p>Привет, Ника</p>
+        <p>Привет, моя любовь</p>
         <h1 data-title>Наш маленький мир</h1>
         <button type="button" id="intro-heart" class="intro-heart-btn" aria-label="Открыть сайт">
           ♥
@@ -55,17 +55,12 @@
           <div class="hero-copy">
             <p class="section-label">только мы</p>
             <h2 data-title>Наш маленький мир</h2>
-            <p data-subtitle>Тихое место, где живут мы, наши дни и наши воспоминания</p>
-            <blockquote
-              style="margin: 1.5rem 0 0; padding-left: 1rem; border-left: 3px solid var(--blush); font-family: var(--font-display); font-size: 1.35rem; font-style: italic; color: var(--rose-dark)"
-              data-quote
-            >
-              …
-            </blockquote>
-            <figure class="hero-photo">
-              <img src="assets/photos/my-01.jpg" alt="Дима и Ника" />
-            </figure>
+            <p data-subtitle>Дима и Ника. Место, куда можно вернуться в любой день.</p>
+            <blockquote class="hero-quote" data-quote>…</blockquote>
           </div>
+          <figure class="hero-photo">
+            <img src="assets/photos/my-01.jpg" alt="Дима и Ника" />
+          </figure>
           <div class="counters-grid">
             <div class="counter-card" id="counter-chat"></div>
             <div class="counter-card" id="counter-together"></div>
@@ -86,14 +81,13 @@
             Отдельный отдел только для фотографий — листай, нажимай, приближай.
           </p>
           <div class="photo-grid" id="photo-grid"></div>
+          <div class="photo-pager" id="photo-pager"></div>
         </section>
 
         <section id="videos" class="section">
           <p class="section-label">видео</p>
           <h2>Моменты, которые движутся</h2>
-          <p style="color: var(--muted); margin-top: -0.5rem">
-            Видео живут в своём разделе: клипы, поездки, смешные записи.
-          </p>
+          <p class="video-soon" id="video-soon">Наши маленькие фильмы. Скоро добавим.</p>
           <div class="video-grid" id="video-grid"></div>
         </section>
 
@@ -129,13 +123,6 @@
         </section>
       </main>
 
-      <footer class="site-footer">
-        <p>Сделано с любовью · <span data-brand>Ты 💕 Я</span></p>
-        <p>
-          Сайт можно менять сколько угодно — главное не переименовывать репозиторий, если QR уже
-          напечатан.
-        </p>
-      </footer>
     </div>
 
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
@@ -151,6 +138,7 @@
     </div>
 
     <script src="assets/js/config.js"></script>
+    <script src="assets/js/notes.js"></script>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

@@ -9,6 +9,14 @@
     return String(n).padStart(2, "0");
   }
 
+  function daysWord(n) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return "день";
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "дня";
+    return "дней";
+  }
+
   function diffParts(fromIso, toDate = new Date()) {
     const from = new Date(fromIso);
     if (Number.isNaN(from.getTime())) return null;
@@ -50,13 +58,13 @@
     const btn = $("#intro-heart");
     if (!gate || !btn) return;
 
-    if (sessionStorage.getItem("love_intro_seen")) {
+    if (sessionStorage.getItem("love_intro_seen_v2")) {
       gate.classList.add("is-hidden");
       return;
     }
 
     btn.addEventListener("click", () => {
-      sessionStorage.setItem("love_intro_seen", "1");
+      sessionStorage.setItem("love_intro_seen_v2", "1");
       gate.classList.add("is-hidden");
       try {
         const audio = $("#bg-music");
@@ -78,8 +86,9 @@
     };
 
     Object.entries(map).forEach(([sel, text]) => {
-      const el = $(sel);
-      if (el) el.textContent = text;
+      $$(sel).forEach((el) => {
+        el.textContent = text;
+      });
     });
   }
 
@@ -90,7 +99,7 @@
 
     el.innerHTML = `
       <h3>${label}</h3>
-      <div class="counter-value">${parts.totalDays} <span style="font-size:0.45em">дней</span></div>
+      <div class="counter-value">${parts.totalDays} <span style="font-size:0.45em">${daysWord(parts.totalDays)}</span></div>
       <div class="counter-detail">с ${formatSince(iso)}</div>
       <div class="counter-ticker">
         <span>${parts.years} г.</span>
@@ -144,27 +153,60 @@
 
   function renderPhotos() {
     const root = $("#photo-grid");
+    const pager = $("#photo-pager");
     if (!root) return;
-    root.innerHTML = (cfg.photos || [])
-      .map(
-        (p, i) => `
-      <button type="button" class="photo-card" data-photo-index="${i}" aria-label="Открыть фото">
+
+    const photos = cfg.photos || [];
+    const perPage = 9;
+    let page = 0;
+    let lightboxIndex = 0;
+    const lightbox = $("#lightbox");
+    const lightboxImg = $("#lightbox-img");
+
+    function pageCount() {
+      return Math.max(1, Math.ceil(photos.length / perPage));
+    }
+
+    function draw() {
+      const start = page * perPage;
+      const slice = photos.slice(start, start + perPage);
+      root.innerHTML = slice
+        .map(
+          (p, i) => `
+      <button type="button" class="photo-card" data-photo-index="${start + i}" aria-label="Открыть фото">
         <img src="${p.src}" alt="${p.caption || ""}" loading="lazy" />
         <div class="photo-meta">
           <strong>${p.caption || ""}</strong>
           <span>${p.date || ""}</span>
         </div>
       </button>`
-      )
-      .join("");
+        )
+        .join("");
 
-    let lightboxIndex = 0;
-    const lightbox = $("#lightbox");
-    const lightboxImg = $("#lightbox-img");
+      if (!pager) return;
+      const total = pageCount();
+      if (total <= 1) {
+        pager.innerHTML = "";
+        return;
+      }
+      const buttons = [];
+      buttons.push(
+        `<button type="button" data-page="${page - 1}" ${page === 0 ? "disabled" : ""}>←</button>`
+      );
+      for (let i = 0; i < total; i++) {
+        buttons.push(
+          `<button type="button" data-page="${i}" class="${i === page ? "is-active" : ""}">${i + 1}</button>`
+        );
+      }
+      buttons.push(
+        `<button type="button" data-page="${page + 1}" ${page === total - 1 ? "disabled" : ""}>→</button>`
+      );
+      pager.innerHTML = buttons.join("");
+    }
 
     function openAt(index) {
       lightboxIndex = index;
-      const photo = cfg.photos[index];
+      const photo = photos[index];
       if (!photo || !lightbox || !lightboxImg) return;
       lightboxImg.src = photo.src;
       lightboxImg.alt = photo.caption || "";
@@ -177,6 +219,16 @@
       openAt(Number(btn.dataset.photoIndex));
     });
 
+    pager?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const next = Number(btn.dataset.page);
+      if (next < 0 || next >= pageCount()) return;
+      page = next;
+      draw();
+      document.getElementById("photos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     $("#lightbox-close")?.addEventListener("click", () => lightbox?.classList.remove("is-open"));
     lightbox?.addEventListener("click", (e) => {
       if (e.target === lightbox) lightbox.classList.remove("is-open");
@@ -185,21 +237,25 @@
     window.addEventListener("keydown", (e) => {
       if (!lightbox?.classList.contains("is-open")) return;
       if (e.key === "Escape") lightbox.classList.remove("is-open");
-      if (e.key === "ArrowRight") openAt((lightboxIndex + 1) % cfg.photos.length);
+      if (e.key === "ArrowRight") openAt((lightboxIndex + 1) % photos.length);
       if (e.key === "ArrowLeft")
-        openAt((lightboxIndex - 1 + cfg.photos.length) % cfg.photos.length);
+        openAt((lightboxIndex - 1 + photos.length) % photos.length);
     });
+
+    draw();
   }
 
   function renderVideos() {
     const root = $("#video-grid");
     if (!root) return;
     const videos = cfg.videos || [];
+    const soon = $("#video-soon");
     if (!videos.length) {
-      root.innerHTML =
-        '<p style="color:var(--muted)">Сюда позже добавим наши видео — mp4 или ссылку YouTube в config.js.</p>';
+      root.innerHTML = "";
+      if (soon) soon.hidden = false;
       return;
     }
+    if (soon) soon.hidden = true;
     root.innerHTML = videos
       .map(
         (v, i) => `
@@ -275,10 +331,28 @@
     const box = $("#note-text");
     const btn = $("#note-btn");
     if (!box || !btn) return;
-    const notes = cfg.loveNotes || [];
+    const notes = (window.LOVE_NOTES && window.LOVE_NOTES.length ? window.LOVE_NOTES : cfg.loveNotes) || [];
+    let bag = [];
+    let last = "";
+
+    function nextNote() {
+      if (!notes.length) return "Люблю тебя.";
+      if (!bag.length) {
+        bag = notes.slice();
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [bag[i], bag[j]] = [bag[j], bag[i]];
+        }
+        if (bag.length > 1 && bag[bag.length - 1] === last) {
+          [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+        }
+      }
+      last = bag.pop();
+      return last;
+    }
+
     btn.addEventListener("click", () => {
-      const pick = notes[Math.floor(Math.random() * notes.length)];
-      box.textContent = pick || "Люблю тебя.";
+      box.textContent = nextNote();
       box.style.animation = "none";
       void box.offsetWidth;
       box.style.animation = "pulse-heart 0.6s ease";

@@ -87,12 +87,15 @@ a {
   font-size: clamp(2rem, 6vw, 3rem);
   margin: 0.5rem 0 1rem;
   font-style: italic;
+  line-height: 1.05;
 }
 
 .intro-heart-btn {
   border: 0;
   background: transparent;
+  color: #ffd0e0;
   font-size: 4rem;
+  line-height: 1;
   cursor: pointer;
   filter: drop-shadow(0 0 20px rgba(255, 180, 210, 0.8));
   animation: pulse-heart 1.6s ease-in-out infinite;
@@ -195,42 +198,50 @@ main {
 
 /* Hero */
 .hero {
-  display: grid;
-  gap: 1.5rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
   padding: 2rem 0 1rem;
-}
-
-@media (min-width: 900px) {
-  .hero {
-    grid-template-columns: 1.1fr 0.9fr;
-  }
 }
 
 .hero-copy p {
   font-size: 1.05rem;
   color: var(--muted);
-  max-width: 36ch;
+  max-width: 42ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-quote {
+  margin: 1.1rem auto 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--rose-dark);
 }
 
 .hero-photo {
-  margin: 1.25rem 0 0;
-  border-radius: 22px;
+  margin: 0;
+  width: min(560px, 100%);
+  border-radius: 28px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  max-width: 420px;
+  background: #fff;
 }
 
 .hero-photo img {
   width: 100%;
-  height: 280px;
-  object-fit: cover;
-  object-position: center 20%;
+  height: auto;
+  display: block;
 }
 
 .counters-grid {
   display: grid;
   gap: 1rem;
+  width: min(640px, 100%);
 }
 
 @media (min-width: 520px) {
@@ -245,6 +256,11 @@ main {
   border-radius: var(--radius);
   padding: 1.25rem 1.35rem;
   box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.counter-ticker {
+  justify-content: center;
 }
 
 .counter-card h3 {
@@ -334,26 +350,24 @@ main {
 .timeline-photo {
   margin-top: 0.75rem;
   border-radius: 16px;
-  max-height: 220px;
   width: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 /* Photos */
 .photo-grid {
-  columns: 2;
-  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-@media (min-width: 700px) {
+@media (max-width: 640px) {
   .photo-grid {
-    columns: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .photo-card {
-  break-inside: avoid;
-  margin-bottom: 1rem;
   border: 0;
   padding: 0;
   background: var(--card);
@@ -368,7 +382,41 @@ main {
 
 .photo-card img {
   width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   transition: transform 0.35s ease;
+}
+
+.photo-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.photo-pager button {
+  min-width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rose-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.photo-pager button.is-active {
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: #fff;
+}
+
+.photo-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .photo-card:hover img {
@@ -390,6 +438,14 @@ main {
 }
 
 /* Videos */
+.video-soon {
+  margin: -0.35rem 0 1rem;
+  color: var(--rose-dark);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
 .video-grid {
   display: grid;
   gap: 1.25rem;
