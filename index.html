@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Личный сайт для двоих: счётчики дней, фото, видео и письмо любви."
+    />
+    <meta name="theme-color" content="#e88aae" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <title>Наш маленький мир</title>
+  </head>
+  <body>
+    <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+    <div id="intro-gate" class="intro-gate">
+      <div class="intro-card">
+        <p>Привет, Ника</p>
+        <h1 data-title>Наш маленький мир</h1>
+        <button type="button" id="intro-heart" class="intro-heart-btn" aria-label="Открыть сайт">
+          ♥
+        </button>
+        <p class="intro-hint">нажми на сердечко</p>
+      </div>
+    </div>
+
+    <div class="shell">
+      <header class="site-header">
+        <div class="nav-inner">
+          <div class="brand" data-brand>Ты 💕 Я</div>
+          <nav aria-label="Разделы">
+            <ul class="nav-links">
+              <li><a href="#home">Главная</a></li>
+              <li><a href="#story">История</a></li>
+              <li><a href="#photos">Фото</a></li>
+              <li><a href="#videos">Видео</a></li>
+              <li><a href="#extras">Приколюхи</a></li>
+              <li><a href="#letter">Письмо</a></li>
+              <li><a href="qr.html">QR</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" class="section hero">
+          <div class="hero-copy">
+            <p class="section-label">только мы</p>
+            <h2 data-title>Наш маленький мир</h2>
+            <p data-subtitle>Тихое место, где живут мы, наши дни и наши воспоминания</p>
+            <blockquote
+              style="margin: 1.5rem 0 0; padding-left: 1rem; border-left: 3px solid var(--blush); font-family: var(--font-display); font-size: 1.35rem; font-style: italic; color: var(--rose-dark)"
+              data-quote
+            >
+              …
+            </blockquote>
+            <figure class="hero-photo">
+              <img src="assets/photos/my-01.jpg" alt="Дима и Ника" />
+            </figure>
+          </div>
+          <div class="counters-grid">
+            <div class="counter-card" id="counter-chat"></div>
+            <div class="counter-card" id="counter-together"></div>
+            <div class="counter-card meet-card" id="counter-meet"></div>
+          </div>
+        </section>
+
+        <section id="story" class="section">
+          <p class="section-label">наша история</p>
+          <h2>От первого сообщения до сегодня</h2>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section id="photos" class="section">
+          <p class="section-label">фотоальбом</p>
+          <h2>Все наши кадры</h2>
+          <p style="color: var(--muted); margin-top: -0.5rem">
+            Отдельный отдел только для фотографий — листай, нажимай, приближай.
+          </p>
+          <div class="photo-grid" id="photo-grid"></div>
+        </section>
+
+        <section id="videos" class="section">
+          <p class="section-label">видео</p>
+          <h2>Моменты, которые движутся</h2>
+          <p style="color: var(--muted); margin-top: -0.5rem">
+            Видео живут в своём разделе: клипы, поездки, смешные записи.
+          </p>
+          <div class="video-grid" id="video-grid"></div>
+        </section>
+
+        <section id="extras" class="section">
+          <p class="section-label">милые штуки</p>
+          <h2>То, что любим и то, что только у нас</h2>
+
+          <div class="note-box" style="margin-bottom: 1.5rem">
+            <p class="section-label" style="margin: 0">пожелание на сегодня</p>
+            <p class="note-text" id="note-text">Нажми — и я напомню, зачем мы.</p>
+            <button type="button" class="btn" id="note-btn">Мне нужна нежность</button>
+          </div>
+
+          <div class="two-cols">
+            <div class="list-card">
+              <h3 style="margin: 0; font-family: var(--font-display)">Любим ❤️</h3>
+              <ul id="list-love"></ul>
+            </div>
+            <div class="list-card">
+              <h3 style="margin: 0; font-family: var(--font-display)">Только у нас</h3>
+              <ul id="list-quirks"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="letter" class="section">
+          <p class="section-label">для тебя</p>
+          <h2 data-letter-title>Письмо</h2>
+          <div class="letter" data-letter-body>...</div>
+          <p style="margin-top: 1.25rem; text-align: center">
+            <a class="btn btn-ghost" href="qr.html">Постоянная ссылка и QR для нас</a>
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Сделано с любовью · <span data-brand>Ты 💕 Я</span></p>
+        <p>
+          Сайт можно менять сколько угодно — главное не переименовывать репозиторий, если QR уже
+          напечатан.
+        </p>
+      </footer>
+    </div>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Закрыть">
+        ×
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+
+    <div id="video-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Видео">
+      <button type="button" id="video-close" class="lightbox-close" aria-label="Закрыть">×</button>
+      <div class="modal-video" id="video-slot"></div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
