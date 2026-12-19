@@ -652,6 +652,10 @@ main {
 .qr-save {
   display: block;
   line-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 #qrcode {
@@ -676,10 +680,12 @@ main {
   max-width: 28rem;
 }
 
+.qr-hint,
 .qr-copied {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .qr-page .btn {

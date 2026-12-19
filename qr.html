@@ -15,10 +15,11 @@
   </head>
   <body>
     <div class="qr-page">
-      <a id="qr-save" class="qr-save" download="nash-mir-lyubvi-qr.png">
+      <button type="button" id="qr-save" class="qr-save" title="Нажмите, чтобы скопировать QR">
         <img id="qrcode" alt="QR-код сайта" />
-      </a>
-      <button type="button" class="qr-link" id="site-url" title="Нажмите, чтобы скопировать"></button>
+      </button>
+      <button type="button" class="qr-link" id="site-url" title="Нажмите, чтобы скопировать ссылку"></button>
+      <p class="qr-hint">Нажми, чтобы скопировать QR или ссылку</p>
       <p class="qr-copied" id="qr-copied" hidden>Скопировано</p>
       <a class="btn" href="index.html">Обратно</a>
     </div>
