@@ -15,19 +15,11 @@
   </head>
   <body>
     <div class="qr-page">
-      <div class="qr-card">
-        <p class="section-label">постоянная ссылка</p>
-        <h1 style="font-family: var(--font-display); margin: 0 0 0.5rem">Отсканируй и вернись к нам</h1>
-        <p style="color: var(--muted); margin: 0 0 1rem">
-          Этот QR можно напечатать на открытке или сохранить в телефон. Код ведёт на сайт — контент
-          внутри вы меняете когда угодно.
-        </p>
-        <div id="qrcode"></div>
-        <p class="url-print" id="site-url"></p>
-        <p style="margin-top: 1.25rem">
-          <a href="index.html" class="btn">На главную</a>
-        </p>
-      </div>
+      <a id="qr-save" class="qr-save" download="nash-mir-lyubvi-qr.png">
+        <img id="qrcode" alt="QR-код сайта" />
+      </a>
+      <button type="button" class="qr-link" id="site-url" title="Нажмите, чтобы скопировать"></button>
+      <p class="qr-copied" id="qr-copied" hidden>Скопировано</p>
     </div>
 
     <script src="assets/js/config.js"></script>
