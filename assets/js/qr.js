@@ -42,7 +42,7 @@
     {
       width: 720,
       margin: 0,
-      color: { dark: "#c96a8d", light: "#00000000" },
+      color: { dark: "#000000", light: "#00000000" },
     },
     (err, dataUrl) => {
       if (err) return;
